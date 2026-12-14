@@ -39,8 +39,9 @@ window.SITE = {
 // The line under the title on a level page shows genre | engine | year.
 // To show something else, add e.g.  categories: ["Battle Royale", "Map Region", "Prototype"],
 //
-// Gallery: the media player at the top of each level page, with a row of
-// thumbnails underneath. Put files in the images/ folder, then list them:
+// Gallery: the first video (or the cover image) shows big at the top of the
+// level page; everything else goes in a 2-column grid under the overview.
+// Put files in the images/ folder, then list them:
 //   gallery: [
 //     { youtube: "dQw4w9WgXcQ", caption: "Full playthrough" },  // YouTube video id
 //     { src: "images/archive-01.jpg", caption: "Reading room" },

@@ -12,7 +12,7 @@ Everything lives in **`js/data.js`**. The site has a home page, an About page, a
 ### Images & video
 - Put screenshots in `images/` and set `cover: "images/your-shot.jpg"`.
 - With no `cover`, the home page card shows a top-down layout drawing (change `mapSeed` for a different layout).
-- Each level page has a media player: a large main view with a strip of clickable thumbnails underneath. Fill it with the project's `gallery`:
+- Each level page shows its first video (or the `cover` image) large at the top, and the rest of the `gallery` in a 2-column grid under the overview. Click a screenshot to view it full size.
   ```js
   gallery: [
     { youtube: "VIDEO_ID", caption: "Full playthrough" },
