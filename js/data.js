@@ -77,7 +77,10 @@ window.PROJECTS = [
       "Early playtesters missed the vent route entirely. Adding a single lit grate in the first room raised discovery from 2/8 to 7/8.",
       "The original vault was too open; splitting it with a collapsed shelf created a readable mid-point.",
     ],
-    gallery: [],
+    gallery: [
+      { src: "images/gal-grid.png", caption: "Gallery preview" },
+      { src: "images/gal-open.png", caption: "Full-size view" },
+    ],
   },
   {
     id: "dustline",
