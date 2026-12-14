@@ -1,7 +1,4 @@
-/*
- * Generates a top-down "blockout" map as an SVG string from a seed.
- * Used as artwork for projects that don't have a cover image yet.
- */
+// Draws a simple top-down layout (SVG) from a seed number.
 (function () {
   function rng(seed) {
     let s = (seed >>> 0) || 1;
@@ -28,7 +25,6 @@
     let tries = 0;
     const target = opts.rooms || 7 + Math.floor(r() * 4);
 
-    // Place rooms left-to-right-ish so the critical path reads clearly.
     while (rooms.length < target && tries < 600) {
       tries++;
       const w = (3 + Math.floor(r() * 6)) * G;
@@ -50,7 +46,6 @@
       corridors += `<path d="${d}" class="bo-corr"/>`;
       path += (i === 0 ? `M${a.x},${a.y}` : "") + ` H${midX} V${b.y} H${b.x}`;
     }
-    // A couple of optional side loops
     for (let i = 0; i < rooms.length - 2; i += 3) {
       const a = center(rooms[i]), b = center(rooms[i + 2]);
       corridors += `<path d="M${a.x},${a.y} V${b.y < a.y ? a.y - 60 : a.y + 60} H${b.x} V${b.y}" class="bo-side"/>`;
@@ -72,7 +67,7 @@
     const s = center(rooms[0]), e = center(rooms[rooms.length - 1]);
     const id = "g" + seed;
 
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="blockout" role="img" aria-label="Generated top-down level blockout">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="blockout" role="img" aria-label="Level layout">
       <defs>
         <pattern id="${id}s" width="${G}" height="${G}" patternUnits="userSpaceOnUse"><path d="M${G} 0H0V${G}" class="bo-grid"/></pattern>
         <pattern id="${id}l" width="${G * 5}" height="${G * 5}" patternUnits="userSpaceOnUse"><rect width="${G * 5}" height="${G * 5}" fill="url(#${id}s)"/><path d="M${G * 5} 0H0V${G * 5}" class="bo-grid-major"/></pattern>

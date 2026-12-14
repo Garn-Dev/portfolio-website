@@ -1,74 +1,60 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const S = window.SITE;
-  const P = window.PROJECTS;
-  const root = document.getElementById("project");
-  const id = new URLSearchParams(location.search).get("id");
-  const idx = P.findIndex((p) => p.id === id);
+document.addEventListener("DOMContentLoaded", function () {
+  var S = window.SITE;
+  var P = window.PROJECTS;
+  var root = document.getElementById("project");
+  var id = new URLSearchParams(location.search).get("id");
+  var idx = -1;
+  P.forEach(function (p, i) { if (p.id === id) idx = i; });
 
-  if (idx === -1) {
-    root.innerHTML = `<section class="section"><h1>Level not found</h1><p><a class="btn" href="index.html#work">← Back to all levels</a></p></section>`;
+  if (idx < 0) {
+    root.innerHTML = '<div class="wrap p-head"><h1>Not found</h1><p><a href="./#work">Back to work</a></p></div>';
     return;
   }
 
-  const p = P[idx];
-  const prev = P[(idx - 1 + P.length) % P.length];
-  const next = P[(idx + 1) % P.length];
-  document.title = `${p.title} | ${S.name}`;
+  var p = P[idx];
+  var prev = P[(idx - 1 + P.length) % P.length];
+  var next = P[(idx + 1) % P.length];
+  document.title = p.title + " - " + S.name;
 
-  const meta = [
-    ["Role", p.role], ["Engine", p.engine], ["Genre", p.genre],
-    ["Team", p.team], ["Duration", p.duration], ["Year", p.year],
-  ].filter(([, v]) => v);
+  function list(items) {
+    return "<ul>" + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+  }
 
-  const list = (items) => `<ul class="bullets">${items.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>`;
+  var facts = [["Role", p.role], ["Engine", p.engine], ["Genre", p.genre], ["Team", p.team], ["Time", p.duration], ["Year", p.year]]
+    .filter(function (f) { return f[1]; })
+    .map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("");
 
-  root.innerHTML = `
-    <section class="project-hero">
-      <a class="back mono" href="index.html#work">← All levels</a>
-      <h1>${esc(p.title)}</h1>
-      <p class="lede">${esc(p.subtitle)}</p>
-    </section>
+  var html = "";
+  html += '<div class="wrap p-head"><a class="back" href="./#work">Back to work</a>' +
+    "<h1>" + esc(p.title) + '</h1><p class="sub">' + esc(p.subtitle) + "</p></div>";
 
-    <figure class="project-cover">
-      ${coverHTML(p, "cover-img")}
-      <figcaption class="mono">${p.cover ? "" : "Top-down blockout · ● start ▲ objective · dashed = critical path"}</figcaption>
-    </figure>
+  html += '<div class="wrap"><figure class="p-cover">' + coverHTML(p, "cover-img") +
+    (p.cover ? "" : "<figcaption>Layout sketch</figcaption>") + "</figure>" +
+    '<dl class="facts">' + facts + "</dl></div>";
 
-    <section class="project-body">
-      <aside class="meta">
-        <dl>${meta.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      </aside>
+  html += '<div class="wrap"><div class="p-body">';
+  html += "<h2>Overview</h2><p class=\"summary\">" + esc(p.summary) + "</p>";
+  if (p.goals && p.goals.length) html += "<h2>Goals</h2>" + list(p.goals);
+  if (p.video) {
+    html += '<h2>Playthrough</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.video) +
+      '" title="' + esc(p.title) + ' playthrough" allowfullscreen loading="lazy"></iframe></div>';
+  }
+  if (p.beats && p.beats.length) {
+    html += '<h2>Flow</h2><ol class="beats">' + p.beats.map(function (b) {
+      return "<li><strong>" + esc(b.name) + ".</strong> " + esc(b.note) + "</li>";
+    }).join("") + "</ol>";
+  }
+  if (p.gallery && p.gallery.length) {
+    html += '<h2>Screenshots</h2><div class="gallery">' + p.gallery.map(function (g) {
+      return '<figure><img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title) + '" loading="lazy">' +
+        (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
+    }).join("") + "</div>";
+  }
+  if (p.learnings && p.learnings.length) html += "<h2>From playtesting</h2>" + list(p.learnings);
+  html += "</div></div>";
 
-      <div class="content">
-        <h2 class="mono kicker">Overview</h2>
-        <p class="big">${esc(p.summary)}</p>
+  html += '<div class="wrap more"><a href="project.html?id=' + encodeURIComponent(prev.id) + '">Previous: ' + esc(prev.title) + "</a>" +
+    '<a href="project.html?id=' + encodeURIComponent(next.id) + '">Next: ' + esc(next.title) + "</a></div>";
 
-        ${p.goals && p.goals.length ? `<h2 class="mono kicker">Design goals</h2>${list(p.goals)}` : ""}
-
-        ${p.video ? `
-          <h2 class="mono kicker">Playthrough</h2>
-          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(p.video)}" title="${esc(p.title)} playthrough" allowfullscreen loading="lazy"></iframe></div>` : ""}
-
-        ${p.beats && p.beats.length ? `
-          <h2 class="mono kicker">Level flow</h2>
-          <ol class="beats">${p.beats.map((b, i) => `
-            <li><span class="beat-num mono">${String(i + 1).padStart(2, "0")}</span>
-              <div><h3>${esc(b.name)}</h3><p>${esc(b.note)}</p></div></li>`).join("")}
-          </ol>` : ""}
-
-        ${p.gallery && p.gallery.length ? `
-          <h2 class="mono kicker">Gallery</h2>
-          <div class="gallery">${p.gallery.map((g) => `
-            <figure><img src="${esc(g.src)}" alt="${esc(g.caption || p.title)}" loading="lazy" />
-            ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}
-          </div>` : ""}
-
-        ${p.learnings && p.learnings.length ? `<h2 class="mono kicker">Playtest learnings</h2>${list(p.learnings)}` : ""}
-      </div>
-    </section>
-
-    <nav class="pager">
-      <a href="project.html?id=${encodeURIComponent(prev.id)}"><span class="mono">← Previous</span><strong>${esc(prev.title)}</strong></a>
-      <a href="project.html?id=${encodeURIComponent(next.id)}" class="next"><span class="mono">Next →</span><strong>${esc(next.title)}</strong></a>
-    </nav>`;
+  root.innerHTML = html;
 });

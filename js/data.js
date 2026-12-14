@@ -1,56 +1,40 @@
-/*
- * ============================================================
- *  PORTFOLIO CONTENT: edit this file to make the site yours.
- * ============================================================
- *  Everything on the site (name, bio, projects, links) comes from here.
- *  You shouldn't need to touch the HTML to add or change projects.
- *
- *  Images: put files in /images and reference them like "images/my-shot.jpg".
- *  If a project has no `cover`, the site draws a generated top-down
- *  blockout map for it (seeded by `mapSeed`), so it never looks empty.
- */
+// Site content. Edit this file to change the text and projects.
+// Screenshots go in images/ (e.g. cover: "images/archive.jpg").
+// Projects without a cover show a layout drawing based on mapSeed.
 
 window.SITE = {
   name: "Your Name",
   role: "Level Designer",
   tagline:
-    "I build spaces that teach, surprise and pull players forward: from paper map to blockout to shipped level.",
-  location: "Available for remote & on-site roles",
+    "I design levels in Unreal, Unity and Hammer. Most of my time goes into blockout and playtesting, where the layout actually gets figured out.",
+  location: "City, Country",
   email: "you@example.com",
-  resume: "", // e.g. "images/resume.pdf"; leave empty to hide the button
+  resume: "", // e.g. "images/resume.pdf"
   links: [
     { label: "GitHub", url: "https://github.com/Garn-Dev" },
     { label: "ArtStation", url: "" },
     { label: "LinkedIn", url: "" },
     { label: "itch.io", url: "" },
   ],
-  stats: [
-    { value: "6", label: "Levels shipped" },
-    { value: "3", label: "Engines" },
-    { value: "40+", label: "Playtests run" },
+  process: [
+    { name: "Paper first", text: "Top-down sketches and a beat chart before I open the editor." },
+    { name: "Blockout", text: "Greybox at real scale and get the sightlines, cover and routes working." },
+    { name: "Playtest", text: "Watch people play without helping them, note where they get stuck, change the level, repeat." },
+    { name: "Hand off", text: "Lighting for guidance, scripting, and notes so art and code can build on it." },
   ],
   about: [
-    "I'm a level designer focused on readable layouts, strong pacing and environmental storytelling. I like to start on paper, move fast into greybox and let playtest data decide what stays.",
-    "Replace this text with your own story: what drew you to level design, the kinds of spaces you love building, and what you're looking for next.",
+    "Write a few sentences about yourself here: how you got into level design, what kind of levels you like making, and what you're looking for next.",
   ],
   skills: {
     Engines: ["Unreal Engine 5", "Unity", "Hammer / Source 2"],
-    Design: ["Blockout & greybox", "Combat spaces", "Pacing & beat charts", "Player guidance", "Environmental storytelling"],
-    Tools: ["Blueprints", "C# scripting", "Trenchbroom", "Blender", "Photoshop", "Perforce / Git"],
+    Design: ["Blockout", "Combat spaces", "Pacing", "Player guidance", "Environmental storytelling"],
+    Tools: ["Blueprints", "C#", "Trenchbroom", "Blender", "Photoshop", "Perforce", "Git"],
   },
 };
 
-/*
- * PROJECTS
- * --------
- * id         : unique, used in the URL (project.html?id=...)
- * featured   : true = shown larger at the top of the grid
- * tags       : used for the filter buttons on the home page
- * cover      : optional image path; otherwise a blockout map is generated
- * video      : optional YouTube video ID (the part after watch?v=)
- * gallery    : optional list of { src, caption }
- * beats      : the level's flow, shown as a timeline
- */
+// Projects. Fields: id (used in the URL), title, subtitle, year, engine, genre,
+// role, duration, team, tags (for the filter), mapSeed, cover, video (YouTube id),
+// summary, goals, beats, learnings, gallery [{ src, caption }].
 window.PROJECTS = [
   {
     id: "sunken-archive",
@@ -62,7 +46,6 @@ window.PROJECTS = [
     role: "Solo level designer",
     duration: "8 weeks",
     team: "Solo",
-    featured: true,
     tags: ["UE5", "Stealth", "Solo"],
     mapSeed: 41,
     cover: "",
@@ -98,7 +81,6 @@ window.PROJECTS = [
     role: "Level designer",
     duration: "10 weeks",
     team: "Solo + 2 testers",
-    featured: true,
     tags: ["Multiplayer", "Source 2", "Solo"],
     mapSeed: 7,
     cover: "",
@@ -132,7 +114,6 @@ window.PROJECTS = [
     role: "Level & puzzle designer",
     duration: "6 weeks",
     team: "Team of 4",
-    featured: false,
     tags: ["Unity", "Puzzle", "Team"],
     mapSeed: 113,
     cover: "",
@@ -163,7 +144,6 @@ window.PROJECTS = [
     role: "Solo level designer",
     duration: "3 weeks",
     team: "Solo",
-    featured: false,
     tags: ["UE5", "Exploration", "Solo"],
     mapSeed: 256,
     cover: "",
