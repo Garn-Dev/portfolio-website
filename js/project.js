@@ -28,27 +28,11 @@ document.addEventListener("DOMContentLoaded", function () {
   html += '<div class="wrap p-head"><a class="back" href="./#work">Back to work</a>' +
     "<h1>" + esc(p.title) + '</h1><p class="sub">' + esc(p.subtitle) + "</p></div>";
 
-  html += '<div class="wrap"><figure class="p-cover">' + coverHTML(p, "cover-img") +
-    (p.cover ? "" : "<figcaption>Layout sketch</figcaption>") + "</figure>" +
-    '<dl class="facts">' + facts + "</dl></div>";
+  html += '<div class="wrap"><div class="media" id="media"></div><dl class="facts">' + facts + "</dl></div>";
 
   html += '<div class="wrap"><div class="p-body">';
-  html += "<h2>Overview</h2><p class=\"summary\">" + esc(p.summary) + "</p>";
-  var shots = (p.gallery || []).map(function (g) {
-    return typeof g === "string" ? { src: g, caption: "" } : g;
-  });
-  if (shots.length) {
-    html += '<h2>Screenshots</h2><div class="gallery">' + shots.map(function (g, i) {
-      return '<figure><button class="shot" data-i="' + i + '" aria-label="Open image ' + (i + 1) + '">' +
-        '<img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title + " screenshot " + (i + 1)) + '" loading="lazy"></button>' +
-        (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
-    }).join("") + "</div>";
-  }
+  html += '<h2>Overview</h2><p class="summary">' + esc(p.summary) + "</p>";
   if (p.goals && p.goals.length) html += "<h2>Goals</h2>" + list(p.goals);
-  if (p.video) {
-    html += '<h2>Playthrough</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.video) +
-      '" title="' + esc(p.title) + ' playthrough" allowfullscreen loading="lazy"></iframe></div>';
-  }
   if (p.beats && p.beats.length) {
     html += '<h2>Flow</h2><ol class="beats">' + p.beats.map(function (b) {
       return "<li><strong>" + esc(b.name) + ".</strong> " + esc(b.note) + "</li>";
@@ -61,63 +45,117 @@ document.addEventListener("DOMContentLoaded", function () {
     '<a href="project.html?id=' + encodeURIComponent(next.id) + '">Next: ' + esc(next.title) + "</a></div>";
 
   root.innerHTML = html;
-  if (shots.length) setupViewer(shots);
+  buildMedia(document.getElementById("media"), mediaItems(p), p);
 });
 
-// Full-size image viewer for the gallery.
-function setupViewer(shots) {
-  var box = document.createElement("div");
-  box.className = "viewer";
-  box.hidden = true;
-  box.innerHTML =
-    '<div class="viewer-bar"><span class="viewer-count"></span><button class="viewer-close">Close</button></div>' +
-    '<div class="viewer-stage"><button class="viewer-prev" aria-label="Previous image">Prev</button>' +
-    '<img alt=""><button class="viewer-next" aria-label="Next image">Next</button></div>' +
-    '<p class="viewer-cap"></p>';
-  document.body.appendChild(box);
+// Collect everything shown in the media player, in order:
+// the project's main video, its cover image, then each gallery entry.
+function mediaItems(p) {
+  var items = [];
+  if (p.video) items.push({ type: "youtube", id: p.video, caption: "Playthrough" });
+  if (p.cover) items.push({ type: "image", src: p.cover, caption: "" });
+  (p.gallery || []).forEach(function (g) {
+    if (typeof g === "string") g = { src: g };
+    if (g.youtube) items.push({ type: "youtube", id: g.youtube, caption: g.caption || "" });
+    else if (/\.(mp4|webm|mov)$/i.test(g.src || "")) items.push({ type: "file", src: g.src, caption: g.caption || "" });
+    else if (g.src) items.push({ type: "image", src: g.src, caption: g.caption || "" });
+  });
+  if (!items.length) items.push({ type: "map", caption: "Layout sketch" });
+  return items;
+}
 
-  var img = box.querySelector("img");
-  var cap = box.querySelector(".viewer-cap");
-  var count = box.querySelector(".viewer-count");
-  var current = 0;
-  var multi = shots.length > 1;
-  box.querySelector(".viewer-prev").hidden = !multi;
-  box.querySelector(".viewer-next").hidden = !multi;
+function buildMedia(el, items, p) {
+  var multi = items.length > 1;
+  var current = -1;
+
+  el.innerHTML =
+    '<div class="stage" tabindex="0" aria-label="Media viewer">' +
+      '<div class="stage-inner"></div>' +
+      (multi ? '<button class="stage-prev" aria-label="Previous">&lsaquo;</button><button class="stage-next" aria-label="Next">&rsaquo;</button>' : "") +
+      '<button class="stage-full" aria-label="Full screen">Full screen</button>' +
+    "</div>" +
+    '<div class="media-info"><span class="media-cap"></span><span class="media-count"></span></div>' +
+    (multi
+      ? '<div class="strip-wrap"><button class="strip-left" aria-label="Scroll thumbnails left">&lsaquo;</button>' +
+        '<div class="strip">' + items.map(thumbHTML).join("") + "</div>" +
+        '<button class="strip-right" aria-label="Scroll thumbnails right">&rsaquo;</button></div>'
+      : "");
+
+  var stage = el.querySelector(".stage");
+  var inner = el.querySelector(".stage-inner");
+  var cap = el.querySelector(".media-cap");
+  var count = el.querySelector(".media-count");
+  var strip = el.querySelector(".strip");
+
+  function thumbHTML(it, i) {
+    var pic;
+    if (it.type === "image") pic = '<img src="' + esc(it.src) + '" alt="" loading="lazy">';
+    else if (it.type === "youtube") pic = '<img src="https://i.ytimg.com/vi/' + esc(it.id) + '/mqdefault.jpg" alt="" loading="lazy">';
+    else if (it.type === "file") pic = '<video src="' + esc(it.src) + '#t=0.5" preload="metadata" muted playsinline></video>';
+    else pic = '<div class="cover-gen">' + window.blockoutSVG(p.mapSeed || 1) + "</div>";
+    var play = it.type === "youtube" || it.type === "file" ? '<span class="play" aria-hidden="true"></span>' : "";
+    return '<button class="thumb-btn" data-i="' + i + '" aria-label="Show item ' + (i + 1) + (it.caption ? ": " + esc(it.caption) : "") + '">' + pic + play + "</button>";
+  }
 
   function show(i) {
-    current = (i + shots.length) % shots.length;
-    img.src = shots[current].src;
-    img.alt = shots[current].caption || "";
-    cap.textContent = shots[current].caption || "";
-    count.textContent = multi ? (current + 1) + " of " + shots.length : "";
-  }
-  function open(i) {
-    show(i);
-    box.hidden = false;
-    document.body.style.overflow = "hidden";
-    box.querySelector(".viewer-close").focus();
-  }
-  function close() {
-    box.hidden = true;
-    document.body.style.overflow = "";
-    var btn = document.querySelector('.shot[data-i="' + current + '"]');
-    if (btn) btn.focus();
+    i = (i + items.length) % items.length;
+    if (i === current) return;
+    current = i;
+    var it = items[i];
+    if (it.type === "image") inner.innerHTML = '<img src="' + esc(it.src) + '" alt="' + esc(it.caption || p.title) + '">';
+    else if (it.type === "youtube") inner.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(it.id) + '?rel=0" title="' + esc(it.caption || p.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    else if (it.type === "file") inner.innerHTML = '<video src="' + esc(it.src) + '" controls playsinline preload="metadata"></video>';
+    else inner.innerHTML = '<div class="cover-gen">' + window.blockoutSVG(p.mapSeed || 1) + "</div>";
+    stage.classList.toggle("is-video", it.type === "youtube" || it.type === "file");
+    cap.textContent = it.caption || "";
+    count.textContent = multi ? (i + 1) + " / " + items.length : "";
+    if (strip) {
+      strip.querySelectorAll(".thumb-btn").forEach(function (b) {
+        var on = +b.dataset.i === i;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-current", on ? "true" : "false");
+        if (on) {
+          var left = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
+          strip.scrollTo({ left: left, behavior: "smooth" });
+        }
+      });
+    }
   }
 
-  document.querySelector(".gallery").addEventListener("click", function (e) {
-    var b = e.target.closest(".shot");
-    if (b) open(+b.dataset.i);
+  if (multi) {
+    el.querySelector(".stage-prev").addEventListener("click", function () { show(current - 1); });
+    el.querySelector(".stage-next").addEventListener("click", function () { show(current + 1); });
+    strip.addEventListener("click", function (e) {
+      var b = e.target.closest(".thumb-btn");
+      if (b) show(+b.dataset.i);
+    });
+    var step = function () { return Math.max(200, strip.clientWidth * 0.8); };
+    el.querySelector(".strip-left").addEventListener("click", function () { strip.scrollBy({ left: -step(), behavior: "smooth" }); });
+    el.querySelector(".strip-right").addEventListener("click", function () { strip.scrollBy({ left: step(), behavior: "smooth" }); });
+    var updateArrows = function () {
+      var over = strip.scrollWidth > strip.clientWidth + 2;
+      el.querySelector(".strip-wrap").classList.toggle("overflow", over);
+      el.querySelector(".strip-left").disabled = strip.scrollLeft <= 2;
+      el.querySelector(".strip-right").disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+    };
+    strip.addEventListener("scroll", updateArrows);
+    window.addEventListener("resize", updateArrows);
+    setTimeout(updateArrows, 50);
+    el.addEventListener("keydown", function (e) {
+      if (e.target.tagName === "IFRAME" || e.target.tagName === "VIDEO") return;
+      if (e.key === "ArrowLeft") { show(current - 1); e.preventDefault(); }
+      else if (e.key === "ArrowRight") { show(current + 1); e.preventDefault(); }
+    });
+  }
+
+  var fullBtn = el.querySelector(".stage-full");
+  fullBtn.addEventListener("click", function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (stage.requestFullscreen) stage.requestFullscreen();
   });
-  box.querySelector(".viewer-close").addEventListener("click", close);
-  box.querySelector(".viewer-prev").addEventListener("click", function () { show(current - 1); });
-  box.querySelector(".viewer-next").addEventListener("click", function () { show(current + 1); });
-  box.addEventListener("click", function (e) {
-    if (e.target === box || e.target.classList.contains("viewer-stage")) close();
+  document.addEventListener("fullscreenchange", function () {
+    fullBtn.textContent = document.fullscreenElement === stage ? "Exit full screen" : "Full screen";
   });
-  document.addEventListener("keydown", function (e) {
-    if (box.hidden) return;
-    if (e.key === "Escape") close();
-    else if (e.key === "ArrowLeft" && multi) show(current - 1);
-    else if (e.key === "ArrowRight" && multi) show(current + 1);
-  });
+
+  show(0);
 }

@@ -36,13 +36,16 @@ window.SITE = {
 // role, duration, team, tags (for the filter), mapSeed, cover, video (YouTube id),
 // summary, goals, beats, learnings, gallery.
 //
-// Gallery: put the image files in the images/ folder, then list them, e.g.
+// Gallery: the media player at the top of each level page, with a row of
+// thumbnails underneath. Put files in the images/ folder, then list them:
 //   gallery: [
-//     { src: "images/archive-01.jpg", caption: "Reading room, first patrol" },
-//     { src: "images/archive-02.jpg", caption: "Blockout vs final lighting" },
-//     "images/archive-03.jpg",   // caption is optional
+//     { youtube: "dQw4w9WgXcQ", caption: "Full playthrough" },  // YouTube video id
+//     { src: "images/archive-01.jpg", caption: "Reading room" },
+//     { src: "images/archive-clip.mp4", caption: "Flood sequence" }, // short video file
+//     "images/archive-02.jpg",                                    // caption is optional
 //   ],
-// They show up in the order you list them. Click one on the page to view it full size.
+// Items show in the order listed. The `video` field above (if set) always goes first.
+// A level with no gallery, video or cover shows its layout drawing instead.
 window.PROJECTS = [
   {
     id: "sunken-archive",
