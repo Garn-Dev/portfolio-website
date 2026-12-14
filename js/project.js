@@ -34,6 +34,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   html += '<div class="wrap"><div class="p-body">';
   html += "<h2>Overview</h2><p class=\"summary\">" + esc(p.summary) + "</p>";
+  var shots = (p.gallery || []).map(function (g) {
+    return typeof g === "string" ? { src: g, caption: "" } : g;
+  });
+  if (shots.length) {
+    html += '<h2>Screenshots</h2><div class="gallery">' + shots.map(function (g, i) {
+      return '<figure><button class="shot" data-i="' + i + '" aria-label="Open image ' + (i + 1) + '">' +
+        '<img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title + " screenshot " + (i + 1)) + '" loading="lazy"></button>' +
+        (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
+    }).join("") + "</div>";
+  }
   if (p.goals && p.goals.length) html += "<h2>Goals</h2>" + list(p.goals);
   if (p.video) {
     html += '<h2>Playthrough</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.video) +
@@ -44,12 +54,6 @@ document.addEventListener("DOMContentLoaded", function () {
       return "<li><strong>" + esc(b.name) + ".</strong> " + esc(b.note) + "</li>";
     }).join("") + "</ol>";
   }
-  if (p.gallery && p.gallery.length) {
-    html += '<h2>Screenshots</h2><div class="gallery">' + p.gallery.map(function (g) {
-      return '<figure><img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title) + '" loading="lazy">' +
-        (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
-    }).join("") + "</div>";
-  }
   if (p.learnings && p.learnings.length) html += "<h2>From playtesting</h2>" + list(p.learnings);
   html += "</div></div>";
 
@@ -57,4 +61,63 @@ document.addEventListener("DOMContentLoaded", function () {
     '<a href="project.html?id=' + encodeURIComponent(next.id) + '">Next: ' + esc(next.title) + "</a></div>";
 
   root.innerHTML = html;
+  if (shots.length) setupViewer(shots);
 });
+
+// Full-size image viewer for the gallery.
+function setupViewer(shots) {
+  var box = document.createElement("div");
+  box.className = "viewer";
+  box.hidden = true;
+  box.innerHTML =
+    '<div class="viewer-bar"><span class="viewer-count"></span><button class="viewer-close">Close</button></div>' +
+    '<div class="viewer-stage"><button class="viewer-prev" aria-label="Previous image">Prev</button>' +
+    '<img alt=""><button class="viewer-next" aria-label="Next image">Next</button></div>' +
+    '<p class="viewer-cap"></p>';
+  document.body.appendChild(box);
+
+  var img = box.querySelector("img");
+  var cap = box.querySelector(".viewer-cap");
+  var count = box.querySelector(".viewer-count");
+  var current = 0;
+  var multi = shots.length > 1;
+  box.querySelector(".viewer-prev").hidden = !multi;
+  box.querySelector(".viewer-next").hidden = !multi;
+
+  function show(i) {
+    current = (i + shots.length) % shots.length;
+    img.src = shots[current].src;
+    img.alt = shots[current].caption || "";
+    cap.textContent = shots[current].caption || "";
+    count.textContent = multi ? (current + 1) + " of " + shots.length : "";
+  }
+  function open(i) {
+    show(i);
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    box.querySelector(".viewer-close").focus();
+  }
+  function close() {
+    box.hidden = true;
+    document.body.style.overflow = "";
+    var btn = document.querySelector('.shot[data-i="' + current + '"]');
+    if (btn) btn.focus();
+  }
+
+  document.querySelector(".gallery").addEventListener("click", function (e) {
+    var b = e.target.closest(".shot");
+    if (b) open(+b.dataset.i);
+  });
+  box.querySelector(".viewer-close").addEventListener("click", close);
+  box.querySelector(".viewer-prev").addEventListener("click", function () { show(current - 1); });
+  box.querySelector(".viewer-next").addEventListener("click", function () { show(current + 1); });
+  box.addEventListener("click", function (e) {
+    if (e.target === box || e.target.classList.contains("viewer-stage")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft" && multi) show(current - 1);
+    else if (e.key === "ArrowRight" && multi) show(current + 1);
+  });
+}

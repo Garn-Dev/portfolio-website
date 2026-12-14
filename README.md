@@ -12,7 +12,15 @@ Everything lives in **`js/data.js`**:
 ### Images & video
 - Put screenshots in `images/` and set `cover: "images/your-shot.jpg"`.
 - With no `cover`, the site draws a generated top-down blockout map (change `mapSeed` for a different layout).
-- Add gallery images with `gallery: [{ src: "images/x.jpg", caption: "..." }]`.
+- Add a gallery to a level: upload the images to `images/`, then list them in that project's `gallery`:
+  ```js
+  gallery: [
+    { src: "images/archive-01.jpg", caption: "Reading room, first patrol" },
+    "images/archive-02.jpg", // no caption
+  ],
+  ```
+  Thumbnails appear on the level page; clicking one opens it full size (arrow keys to browse, Esc to close).
+- JPG or PNG around 1920px wide works well. Keep file names lowercase with no spaces.
 - Add a YouTube playthrough with `video: "VIDEO_ID"`.
 
 The four projects included are **sample content**. Replace them with your own work.

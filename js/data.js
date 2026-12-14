@@ -34,7 +34,15 @@ window.SITE = {
 
 // Projects. Fields: id (used in the URL), title, subtitle, year, engine, genre,
 // role, duration, team, tags (for the filter), mapSeed, cover, video (YouTube id),
-// summary, goals, beats, learnings, gallery [{ src, caption }].
+// summary, goals, beats, learnings, gallery.
+//
+// Gallery: put the image files in the images/ folder, then list them, e.g.
+//   gallery: [
+//     { src: "images/archive-01.jpg", caption: "Reading room, first patrol" },
+//     { src: "images/archive-02.jpg", caption: "Blockout vs final lighting" },
+//     "images/archive-03.jpg",   // caption is optional
+//   ],
+// They show up in the order you list them. Click one on the page to view it full size.
 window.PROJECTS = [
   {
     id: "sunken-archive",
