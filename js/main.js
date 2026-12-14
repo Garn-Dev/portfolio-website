@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<a class="item" href="project.html?id=' + encodeURIComponent(p.id) + '" data-tags="' + esc((p.tags || []).join("|")) + '">' +
       '<div class="thumb">' + coverHTML(p, "") + "</div>" +
       "<h3>" + esc(p.title) + "</h3>" +
-      '<div class="line">' + esc(p.engine) + ", " + esc(p.year) + "</div>" +
       "<p>" + esc(p.subtitle) + "</p></a>";
   }).join("");
 

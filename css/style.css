@@ -74,9 +74,8 @@ section.block > h2 { font-size: 1.9rem; margin-bottom: 28px; }
 .item[hidden] { display: none; }
 .item .thumb { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; background: var(--blue); outline: 1px solid var(--rule); }
 .item .thumb img, .item .thumb svg { width: 100%; height: 100%; object-fit: cover; }
-.item h3 { font-size: 1.35rem; margin-top: 14px; }
+.item h3 { font-size: 1.35rem; margin: 14px 0 6px; }
 .item:hover h3 { text-decoration: underline; }
-.item .line { font-family: var(--head); font-size: 0.9rem; color: var(--soft); margin: 4px 0 8px; }
 .item p { font-size: 1rem; margin: 0; }
 @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
 
