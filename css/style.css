@@ -28,7 +28,7 @@ p { margin: 0 0 1em; }
 .wrap { width: min(var(--wrap), 100% - 48px); margin-left: auto; margin-right: auto; }
 
 /* header (stays at the top while scrolling) */
-.topbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.topbar { position: sticky; top: 0; z-index: 20; background: #050608; border-bottom: 1px solid #1d232d; box-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
 .top {
   display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px;
   padding-top: 18px; padding-bottom: 18px;
@@ -116,8 +116,10 @@ footer { font-family: var(--head); font-size: 0.85rem; color: var(--soft); paddi
 /* project page */
 .p-head { padding-top: 40px; padding-bottom: 32px; }
 .p-head .back { font-family: var(--head); font-size: 0.92rem; }
-.p-head h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); margin-top: 24px; }
-.p-head .sub { font-family: var(--head); font-size: 1.25rem; color: var(--soft); margin: 10px 0 0; }
+.p-head h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); margin-top: 12px; text-align: center; text-transform: uppercase; letter-spacing: 0.04em; }
+.p-head .cats { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; margin: 18px 0 0; font-family: var(--head); font-weight: 700; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.p-head .cats .sep { color: var(--soft); font-weight: 400; }
+.p-head .sub { font-family: var(--head); font-size: 1.15rem; color: var(--soft); margin: 14px 0 0; text-align: center; }
 .facts {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px;
   margin: 36px 0 0; padding: 20px 0; border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule);

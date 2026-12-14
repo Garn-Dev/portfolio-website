@@ -25,8 +25,14 @@ document.addEventListener("DOMContentLoaded", function () {
     .map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("");
 
   var html = "";
+  var cats = (p.categories && p.categories.length ? p.categories : [p.genre, p.engine, p.year])
+    .filter(Boolean)
+    .map(function (c) { return "<span>" + esc(c) + "</span>"; })
+    .join('<span class="sep" aria-hidden="true">|</span>');
   html += '<div class="wrap p-head"><a class="back" href="index.html#work">Back to work</a>' +
-    "<h1>" + esc(p.title) + '</h1><p class="sub">' + esc(p.subtitle) + "</p></div>";
+    "<h1>" + esc(p.title) + "</h1>" +
+    (cats ? '<p class="cats">' + cats + "</p>" : "") +
+    '<p class="sub">' + esc(p.subtitle) + "</p></div>";
 
   html += '<div class="wrap"><div class="media" id="media"></div><dl class="facts">' + facts + "</dl></div>";
 

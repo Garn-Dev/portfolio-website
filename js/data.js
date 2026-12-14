@@ -36,6 +36,9 @@ window.SITE = {
 // role, duration, team, tags (for the filter), mapSeed, cover, video (YouTube id),
 // summary, goals, beats, learnings, gallery.
 //
+// The line under the title on a level page shows genre | engine | year.
+// To show something else, add e.g.  categories: ["Battle Royale", "Map Region", "Prototype"],
+//
 // Gallery: the media player at the top of each level page, with a row of
 // thumbnails underneath. Put files in the images/ folder, then list them:
 //   gallery: [
