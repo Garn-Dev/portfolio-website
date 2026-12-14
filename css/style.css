@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; }
+html { scroll-padding-top: 90px; }
 body {
   margin: 0;
   background: var(--paper);
@@ -26,16 +27,24 @@ p { margin: 0 0 1em; }
 
 .wrap { width: min(var(--wrap), 100% - 48px); margin-left: auto; margin-right: auto; }
 
-/* header */
+/* header (stays at the top while scrolling) */
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .top {
   display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px;
-  padding-top: 28px; padding-bottom: 28px;
+  padding-top: 18px; padding-bottom: 18px;
   font-family: var(--head);
 }
 .top .name { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
 .top nav { display: flex; gap: 22px; font-size: 0.95rem; }
 .top nav a { color: var(--ink); text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
+.top nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* About / Contact page heading */
+.page-head { padding-top: 56px; padding-bottom: 8px; }
+.page-head h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+.page-lede { font-size: 1.2rem; color: var(--soft); margin: 14px 0 0; }
+section.block.first { padding-top: 40px; }
 
 /* intro */
 .intro { padding-top: 48px; padding-bottom: 64px; border-bottom: 2px solid var(--rule-strong); }

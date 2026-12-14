@@ -4,7 +4,7 @@ A fast, dependency-free static portfolio site for a level designer. There's no b
 
 ## Edit your content
 
-Everything lives in **`js/data.js`**:
+Everything lives in **`js/data.js`**. The site has a home page, an About page, a Contact page and a page per level; the About and Contact text shows both on its own page and at the bottom of the home page.
 
 - `SITE`: your name, role, tagline, email, résumé link, social links, "How I work" steps, bio and skills.
 - `PROJECTS`: one entry per level. Each gets a card on the home page and its own breakdown page (`project.html?id=<id>`) with overview, a media player (video and screenshots), goals, level flow and playtest notes.

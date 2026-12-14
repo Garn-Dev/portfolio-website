@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
   P.forEach(function (p, i) { if (p.id === id) idx = i; });
 
   if (idx < 0) {
-    root.innerHTML = '<div class="wrap p-head"><h1>Not found</h1><p><a href="./#work">Back to work</a></p></div>';
+    root.innerHTML = '<div class="wrap p-head"><h1>Not found</h1><p><a href="index.html#work">Back to work</a></p></div>';
     return;
   }
 
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
     .map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("");
 
   var html = "";
-  html += '<div class="wrap p-head"><a class="back" href="./#work">Back to work</a>' +
+  html += '<div class="wrap p-head"><a class="back" href="index.html#work">Back to work</a>' +
     "<h1>" + esc(p.title) + '</h1><p class="sub">' + esc(p.subtitle) + "</p></div>";
 
   html += '<div class="wrap"><div class="media" id="media"></div><dl class="facts">' + facts + "</dl></div>";

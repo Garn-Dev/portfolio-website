@@ -39,28 +39,4 @@ document.addEventListener("DOMContentLoaded", function () {
       el.hidden = !(tag === "All" || el.dataset.tags.split("|").indexOf(tag) > -1);
     });
   });
-
-  // how I work
-  var steps = document.getElementById("steps");
-  if (S.process && S.process.length) {
-    steps.innerHTML = S.process.map(function (s) {
-      return "<li><strong>" + esc(s.name) + ".</strong> " + esc(s.text) + "</li>";
-    }).join("");
-  } else {
-    document.getElementById("process").remove();
-  }
-
-  // about
-  document.getElementById("about-text").innerHTML = S.about.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
-  document.getElementById("skills").innerHTML = Object.keys(S.skills).map(function (k) {
-    return "<h3>" + esc(k) + "</h3><p>" + S.skills[k].map(esc).join(", ") + "</p>";
-  }).join("");
-
-  // contact
-  var rows = ['<li><span>Email</span><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a></li>"];
-  S.links.forEach(function (l) {
-    if (l.url) rows.push("<li><span>" + esc(l.label) + '</span><a href="' + esc(l.url) + '">' + esc(l.url.replace(/^https?:\/\/(www\.)?/, "")) + "</a></li>");
-  });
-  if (S.location) rows.push("<li><span>Based in</span>" + esc(S.location) + "</li>");
-  document.getElementById("contact-list").innerHTML = rows.join("");
 });
