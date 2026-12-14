@@ -49,7 +49,10 @@ window.SITE = {
 //     "images/archive-02.jpg",                                    // caption is optional
 //   ],
 // Items show in the order listed. The `video` field above (if set) always goes first.
-// A level with no gallery, video or cover shows its layout drawing instead.
+// With no video (and no cover image), the top of the page shows a
+// "video coming soon" box. Add  video: "YOUTUBE_ID"  to fill it.
+// Placeholder screenshots are named images/<id>-1.jpg ... -8.jpg: upload a
+// real screenshot with the same name to replace one.
 window.PROJECTS = [
   {
     id: "sunken-archive",
@@ -85,8 +88,14 @@ window.PROJECTS = [
       "The original vault was too open; splitting it with a collapsed shelf created a readable mid-point.",
     ],
     gallery: [
-      { src: "images/gal-grid.png", caption: "Gallery preview" },
-      { src: "images/gal-open.png", caption: "Full-size view" },
+      "images/sunken-archive-1.jpg",
+      "images/sunken-archive-2.jpg",
+      "images/sunken-archive-3.jpg",
+      "images/sunken-archive-4.jpg",
+      "images/sunken-archive-5.jpg",
+      "images/sunken-archive-6.jpg",
+      "images/sunken-archive-7.jpg",
+      "images/sunken-archive-8.jpg",
     ],
   },
   {
@@ -120,7 +129,16 @@ window.PROJECTS = [
       "Timed every route with a bot run script; the first pass had B rotates 4s faster than A.",
       "Callout names were tested by asking testers to describe positions blind.",
     ],
-    gallery: [],
+    gallery: [
+      "images/dustline-1.jpg",
+      "images/dustline-2.jpg",
+      "images/dustline-3.jpg",
+      "images/dustline-4.jpg",
+      "images/dustline-5.jpg",
+      "images/dustline-6.jpg",
+      "images/dustline-7.jpg",
+      "images/dustline-8.jpg",
+    ],
   },
   {
     id: "ember-hollow",
@@ -150,7 +168,16 @@ window.PROJECTS = [
       { name: "Boss", note: "Arena that combines everything." },
     ],
     learnings: ["Shortcut unlocks back to the hub cut average backtracking time by roughly half."],
-    gallery: [],
+    gallery: [
+      "images/ember-hollow-1.jpg",
+      "images/ember-hollow-2.jpg",
+      "images/ember-hollow-3.jpg",
+      "images/ember-hollow-4.jpg",
+      "images/ember-hollow-5.jpg",
+      "images/ember-hollow-6.jpg",
+      "images/ember-hollow-7.jpg",
+      "images/ember-hollow-8.jpg",
+    ],
   },
   {
     id: "overgrowth",
@@ -176,6 +203,15 @@ window.PROJECTS = [
       { name: "Summit", note: "Payoff vista over the full route." },
     ],
     learnings: ["Testers reached the summit without any markers in 9 out of 10 runs."],
-    gallery: [],
+    gallery: [
+      "images/overgrowth-1.jpg",
+      "images/overgrowth-2.jpg",
+      "images/overgrowth-3.jpg",
+      "images/overgrowth-4.jpg",
+      "images/overgrowth-5.jpg",
+      "images/overgrowth-6.jpg",
+      "images/overgrowth-7.jpg",
+      "images/overgrowth-8.jpg",
+    ],
   },
 ];

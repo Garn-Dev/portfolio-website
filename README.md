@@ -22,6 +22,8 @@ Everything lives in **`js/data.js`**. The site has a home page, an About page, a
   ],
   ```
   Upload images and short `.mp4` clips to `images/`. For YouTube, use the ID after `watch?v=` in the video's URL.
+- Each level starts with 8 placeholder screenshots (`images/<level-id>-1.jpg` to `-8.jpg`). To swap one, upload your screenshot to `images/` with exactly the same name (for example `dustline-3.jpg`); it replaces the placeholder with no code changes. To use more or fewer images, edit that level's `gallery` list.
+- Levels without a `video` show a "Video coming soon" box at the top until you add one.
 - JPG or PNG around 1920px wide works well. Keep file names lowercase with no spaces.
 
 The four projects included are **sample content**. Replace them with your own work.

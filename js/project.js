@@ -40,10 +40,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var heroIdx = -1;
   items.forEach(function (it, i) { if (heroIdx < 0 && it.type !== "image") heroIdx = i; });
   if (heroIdx < 0 && p.cover) heroIdx = 0;
-  if (heroIdx < 0 && items.length === 1) heroIdx = 0;
-  var hero = heroIdx > -1 ? items[heroIdx] : null;
+  var hero = heroIdx > -1 ? items[heroIdx] : { type: "video-placeholder" };
   var rest = items.filter(function (_, i) { return i !== heroIdx; });
-  if (!items.length) hero = { type: "map" };
 
   html += '<div class="wrap">';
   if (hero) html += '<div class="hero-media">' + mediaHTML(hero, p, -1) + "</div>";
@@ -99,6 +97,10 @@ function mediaHTML(it, p, shotIndex) {
   }
   if (it.type === "file") {
     return '<figure class="m-video"><div class="frame"><video src="' + esc(it.src) + '" controls playsinline preload="metadata"></video></div>' + cap + "</figure>";
+  }
+  if (it.type === "video-placeholder") {
+    return '<figure class="m-video"><div class="frame video-ph"><span class="ph-play" aria-hidden="true"></span>' +
+      "<span>Video coming soon</span></div></figure>";
   }
   if (it.type === "map") {
     return '<figure class="m-map"><div class="frame cover-gen">' + window.blockoutSVG(p.mapSeed || 1) + "</div><figcaption>Layout sketch</figcaption></figure>";

@@ -143,6 +143,9 @@ footer { font-family: var(--head); font-size: 0.85rem; color: var(--soft); paddi
 .frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 3px; overflow: hidden; outline: 1px solid var(--rule); }
 .frame iframe, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .m-map .frame { aspect-ratio: 16 / 10; }
+.video-ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #161b23; font-family: var(--head); color: var(--soft); }
+.ph-play { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--rule-strong); position: relative; }
+.ph-play::after { content: ""; position: absolute; left: 28px; top: 22px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent var(--soft); }
 .m-map svg { display: block; width: 100%; height: 100%; }
 .m-image > img { width: 100%; border-radius: 3px; }
 .hero-media figcaption, .shots figcaption { font-family: var(--head); font-size: 0.88rem; color: var(--soft); margin-top: 8px; }
