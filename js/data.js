@@ -36,7 +36,7 @@ window.SITE = {
 // role, duration, team, tags (for the filter), mapSeed, cover, video (YouTube id),
 // summary, goals, beats, learnings, gallery.
 //
-// The line under the title on a level page shows genre | engine | year.
+// The line under the title on a level page shows genre | engine.
 // To show something else, add e.g.  categories: ["Battle Royale", "Map Region", "Prototype"],
 //
 // Gallery: the first video (or the cover image) shows big at the top of the

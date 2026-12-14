@@ -20,12 +20,12 @@ document.addEventListener("DOMContentLoaded", function () {
     return "<ul>" + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
   }
 
-  var facts = [["Role", p.role], ["Engine", p.engine], ["Genre", p.genre], ["Team", p.team], ["Time", p.duration], ["Year", p.year]]
+  var facts = [["Role", p.role], ["Engine", p.engine], ["Genre", p.genre], ["Team", p.team]]
     .filter(function (f) { return f[1]; })
     .map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("");
 
   var html = "";
-  var cats = (p.categories && p.categories.length ? p.categories : [p.genre, p.engine, p.year])
+  var cats = (p.categories && p.categories.length ? p.categories : [p.genre, p.engine])
     .filter(Boolean)
     .map(function (c) { return "<span>" + esc(c) + "</span>"; })
     .join('<span class="sep" aria-hidden="true">|</span>');
